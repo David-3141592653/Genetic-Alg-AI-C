@@ -10,3 +10,5 @@ private:
 	int num_middle_layers;
 	int num_middle_nodes;
 };
+
+#endif
