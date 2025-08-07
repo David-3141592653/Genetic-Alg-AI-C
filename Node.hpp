@@ -4,8 +4,8 @@
 class Node {
     public:
         Node(int v = 0, Node* pt = nullptr);
-        int get_val();
-        Node* get_ptr();
+        int get_val() const;
+        Node* get_ptr() const;
     private:
         int value;
         Node* pointer;
