@@ -1,14 +1,23 @@
 #ifndef NETWORK_H
 #define NETWORK_H
 
+#include "Node.hpp"
+#include <vector>
+
+using namespace std;
+
 class Network {
-public:
-	Network(int num_in, int num_out, int num_mid_lay, int num_mid);
-private:
-	int num_input_nodes;
-	int num_output_nodes;
-	int num_middle_layers;
-	int num_middle_nodes;
+    public:
+	    Network(const int num_in, const int num_out, const int num_mid_lay, const int num_mid);
+    private:
+        const int num_input_nodes;
+        const int num_output_nodes;
+	    const int num_middle_layers;
+        const int num_middle_nodes;
+
+        vector<Node> inputs;
+        vector<vector<Node>> middle;
+        vector<Node> outputs;
 };
 
 #endif
