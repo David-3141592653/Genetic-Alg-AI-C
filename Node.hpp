@@ -1,14 +1,25 @@
 #ifndef NODE_H
 #define NODE_H
 
+#include "Proto_Node.hpp"
+#include "Edge.hpp"
+
+#include <vector>
+
+using namespace std;
+
 class Node {
     public:
-        Node(int v = 0, Node* pt = nullptr);
-        int get_val() const;
-        Node* get_ptr() const;
+        Node(Proto_Node n = Proto_Node());
+        Proto_Node get_node() const;
+        int get_value() const;
+        vector<Edge> get_edges_in() const;
+        vector<Edge> get_edges_out();
     private:
-        int value;
-        Node* pointer;
+        Proto_Node node;
+        vector<Edge> edges_in;
+        vector<Edge> edges_out;
+
 };
 
 #endif

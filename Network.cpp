@@ -1,4 +1,5 @@
 #include "Node.hpp"
+#include "Edge.hpp"
 #include "Network.hpp"
 
 #include <vector>
