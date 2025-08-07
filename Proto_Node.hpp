@@ -1,8 +1,6 @@
 #ifndef PROTO_NODE_H
 #define PROTO_NODE_H
 
-#include <vector>
-
 using namespace std;
 
 class Proto_Node {
