@@ -11,10 +11,13 @@ using namespace std;
 class Node {
     public:
         Node(Proto_Node n = Proto_Node());
-        Proto_Node get_node() const;
-        int get_value() const;
+
+        Proto_Node& get_node();
+        const Proto_Node& get_node() const;
+        
+        double get_value() const;
         vector<Edge> get_edges_in() const;
-        vector<Edge> get_edges_out();
+        vector<Edge> get_edges_out() const;
     private:
         Proto_Node node;
         vector<Edge> edges_in;

@@ -1,9 +1,15 @@
 #include "Proto_Node.hpp"
 
-Proto_Node::Proto_Node(int v) {
+Proto_Node::Proto_Node(double v) {
     value = v;
 }
 
-int Proto_Node::get_val() const {
+double Proto_Node::get_value() const {
     return value;
 }
+
+void Proto_Node::new_value(double v) {
+    value = v;
+}
+
+

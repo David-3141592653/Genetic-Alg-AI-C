@@ -1,0 +1,33 @@
+#include "Proto_Node.hpp"
+#include "Edge.hpp"
+#include "Node.hpp"
+
+#include <vector>
+
+using namespace std;
+
+Node::Node(Proto_Node n) {
+    node = n;
+}
+
+Proto_Node& Node::get_node() {
+    return node;
+}
+
+const Proto_Node& Node::get_node() const {
+    return node;
+}
+
+
+double Node::get_value() const {
+    return node.get_value();
+}
+
+vector<Edge> Node::get_edges_in() const {
+    return edges_in;
+}
+
+vector<Edge> Node::get_edges_out() const {
+    return edges_out;
+}
+
