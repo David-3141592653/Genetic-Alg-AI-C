@@ -18,6 +18,8 @@ class Node {
         double get_value() const;
         vector<Edge> get_edges_in() const;
         vector<Edge> get_edges_out() const;
+
+        void propagate(); // turns value into weighted sum of nodes pointing in
     private:
         Proto_Node node;
         vector<Edge> edges_in;

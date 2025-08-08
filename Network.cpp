@@ -11,12 +11,34 @@ Network::Network(int num_in, int num_out, int num_mid_lay, int num_mid) :
     num_input_nodes(num_in),
     num_output_nodes(num_out),
     num_middle_layers(num_mid_lay),
-    num_middle_nodes(num_mid)
+    num_middle_nodes(num_mid),
+    fitness(0)
 
 {
     inputs = vector<Node>(num_input_nodes, Node());
     middle = vector<vector<Node>>(num_middle_layers, vector<Node>(num_middle_nodes, Node()));
     outputs = vector<Node>(num_output_nodes, Node());
+
+    // add edges from input to first middle layer; last middle layer to output layer; and between middle layers
+    for (Node& i: inputs) {
+        for (Node& m: middle[0]) {
+            add_edge(i, m, 0); // TODO random weights to start
+        }
+    }
+
+    for (Node& m: middle[middle.size() - 1]) {
+        for (Node& o: outputs) {
+            add_edge(m, o, 0); // TODO random
+        }
+    }
+
+    for (int l = 0; l < middle.size() - 1; l++) {
+        for (Node& m1: middle[l]) {
+            for (Node& m2:  middle[l + 1]) {
+                add_edge(m1, m2, 0); // TODO random
+            }
+        }
+    }
 }
 
 vector<Node> Network::get_inputs() const {
@@ -35,9 +57,29 @@ vector<Node> Network::get_outputs() const {
     return outputs;
 }
 
+double Network::get_fitness() const{
+    return fitness;
+}
+
 void Network::add_edge(Node& from, Node& to, double weight) {
     Edge edge = Edge(&(from.get_node()), &(to.get_node()), weight);
     from.get_edges_out().push_back(edge);
     to.get_edges_in().push_back(edge);
 }
 
+void Network::propagate() {
+    // propagate middle
+    for (int l = 0; l < middle.size(); l++ ) {
+        for (Node& m: middle[l]) {
+            m.propagate();
+        }
+    }
+
+    // propagate outputs
+    for (Node& o: outputs) {
+        o.propagate();
+    }
+}
+
+void Network::set_inputs() {};
+void Network::set_fitness() {};

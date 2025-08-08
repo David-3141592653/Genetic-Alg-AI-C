@@ -8,7 +8,7 @@ double Proto_Node::get_value() const {
     return value;
 }
 
-void Proto_Node::new_value(double v) {
+void Proto_Node::set_value(double v) {
     value = v;
 }
 

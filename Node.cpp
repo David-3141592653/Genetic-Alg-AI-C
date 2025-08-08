@@ -18,7 +18,6 @@ const Proto_Node& Node::get_node() const {
     return node;
 }
 
-
 double Node::get_value() const {
     return node.get_value();
 }
@@ -30,4 +29,11 @@ vector<Edge> Node::get_edges_in() const {
 vector<Edge> Node::get_edges_out() const {
     return edges_out;
 }
+
+void Node::propagate() {
+    double result = 0;
+    for (Edge e: edges_in) result += e.get_weight() * (*e.get_from()).get_value();
+    node.set_value(result);
+}
+
 

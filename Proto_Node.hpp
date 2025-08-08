@@ -6,7 +6,7 @@ class Proto_Node {
         Proto_Node(double v = 0);
         double get_value() const;
 
-        void new_value(double v);
+        void set_value(double v);
     private:
         double value;
 };
