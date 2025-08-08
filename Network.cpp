@@ -3,6 +3,7 @@
 #include "Node.hpp"
 #include "Network.hpp"
 
+#include <memory>
 #include <vector>
 
 using namespace std;
@@ -62,7 +63,7 @@ double Network::get_fitness() const{
 }
 
 void Network::add_edge(Node& from, Node& to, double weight) {
-    Edge edge = Edge(&(from.get_node()), &(to.get_node()), weight);
+    auto edge = make_shared<Edge>(&(from.get_node()), &(to.get_node()), weight);
     from.get_edges_out().push_back(edge);
     to.get_edges_in().push_back(edge);
 }
