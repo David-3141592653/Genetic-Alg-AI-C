@@ -63,6 +63,7 @@ Generation<Net> Generation<Net>::TNG() {
 
     // add parents - that way we ENSURE top two of TNG at least as good as top 2 of this one
     tng_networks.push_back(parents[0]); tng_networks.push_back(parents[1]);
+
     return Generation(tng_networks, 1 / (1/mutation_probability+1), mutation_amount); // 1/n --> 1/(n+1) mutation prob
 }
 
