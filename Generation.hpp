@@ -25,9 +25,9 @@ class Generation {
         double get_mutation_probability() const;
         double get_mutation_amount() const;
 
-        Generation<Net> TNG(); // The next generation :P
+        void TNG(); // The next generation :P
         array<shared_ptr<Net>, 2> max_two_fitness();
-        shared_ptr<Net> baby(Net mom, Net pop); 
+        void make_baby(Net& baby, Net& mom, Net& pop); 
     private:
         vector<shared_ptr<Net>> networks;
         const int size;
