@@ -27,11 +27,15 @@ class Generation {
 
         void TNG(); // The next generation :P
         array<shared_ptr<Net>, 2> max_two_fitness();
-        void make_baby(Net& baby, Net& mom, Net& pop); 
+        void make_baby(Net& baby, Net& mom, Net& pop);
+
+        void evolve(int iterations = 100);
+        
+        Net create_genius(int iterations = 100);
     private:
         vector<shared_ptr<Net>> networks;
         const int size;
-        const double mutation_probability; // should decrease in inverse proportional relatioship
+        const double mutation_probability; // should decrease in inverse proportional relationship
                                            // with successive generations - implemented in cpp file
         const double mutation_amount;
 };

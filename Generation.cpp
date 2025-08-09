@@ -198,5 +198,16 @@ void Generation<Net>::make_baby(Net& baby, Net& mom, Net& pop) {
     }
 }
 
+template<typename Net>
+void Generation<Net>::evolve(int iterations) {
+    for (int i = 0; i < iterations; i++) TNG();
+}
 
+// and finally - a genius is born
+
+template<typename Net>
+Net Generation<Net>::create_genius(int iterations) {
+    evolve(iterations);
+    return *(max_two_fitness()[0]);
+}
 
