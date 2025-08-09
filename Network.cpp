@@ -16,45 +16,48 @@ Network::Network(int num_in, int num_out, int num_mid_lay, int num_mid) :
     fitness(0)
 
 {
-    inputs = vector<Node>(num_input_nodes, Node());
-    middle = vector<vector<Node>>(num_middle_layers, vector<Node>(num_middle_nodes, Node()));
-    outputs = vector<Node>(num_output_nodes, Node());
+    inputs = vector<shared_ptr<Node>>(num_input_nodes, shared_ptr<Node>());
+    middle = vector<vector<shared_ptr<Node>>>(
+            num_middle_layers, 
+            vector<shared_ptr<Node>>(num_middle_nodes, shared_ptr<Node>())
+    );
+    outputs = vector<shared_ptr<Node>>(num_output_nodes, shared_ptr<Node>());
 
     // add edges from input to first middle layer; last middle layer to output layer; and between middle layers
-    for (Node& i: inputs) {
-        for (Node& m: middle[0]) {
-            add_edge(i, m, 0); // TODO random weights to start
+    for (shared_ptr<Node> i: inputs) {
+        for (shared_ptr<Node> m: middle[0]) {
+            add_edge(*i, *m, 0); // TODO random weights to start
         }
     }
 
-    for (Node& m: middle[middle.size() - 1]) {
-        for (Node& o: outputs) {
-            add_edge(m, o, 0); // TODO random
+    for (shared_ptr<Node> m: middle[middle.size() - 1]) {
+        for (shared_ptr<Node> o: outputs) {
+            add_edge(*m, *o, 0); // TODO random
         }
     }
 
     for (int l = 0; l < middle.size() - 1; l++) {
-        for (Node& m1: middle[l]) {
-            for (Node& m2:  middle[l + 1]) {
-                add_edge(m1, m2, 0); // TODO random
+        for (shared_ptr<Node> m1: middle[l]) {
+            for (shared_ptr<Node> m2: middle[l + 1]) {
+                add_edge(*m1, *m2, 0); // TODO random
             }
         }
     }
 }
 
-vector<Node> Network::get_inputs() const {
+vector<shared_ptr<Node>> Network::get_inputs() const {
     return inputs;
 }
 
-vector<vector<Node>> Network::get_middle() const {
+vector<vector<shared_ptr<Node>>> Network::get_middle() const {
     return middle;
 }
 
-vector<Node> Network::get_middle_col_index(int i) const {
+vector<shared_ptr<Node>> Network::get_middle_col_index(int i) const {
     return middle[i];
 }
 
-vector<Node> Network::get_outputs() const {
+vector<shared_ptr<Node>> Network::get_outputs() const {
     return outputs;
 }
 
@@ -71,14 +74,14 @@ void Network::add_edge(Node& from, Node& to, double weight) {
 void Network::propagate() {
     // propagate middle
     for (int l = 0; l < middle.size(); l++ ) {
-        for (Node& m: middle[l]) {
-            m.propagate();
+        for (shared_ptr<Node> m: middle[l]) {
+            (*m).propagate();
         }
     }
 
     // propagate outputs
-    for (Node& o: outputs) {
-        o.propagate();
+    for (shared_ptr<Node> o: outputs) {
+        (*o).propagate();
     }
 }
 

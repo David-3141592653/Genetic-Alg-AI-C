@@ -10,6 +10,8 @@ class Edge {
         Proto_Node* get_from() const;
         Proto_Node* get_to() const;
         double get_weight() const;
+
+        void set_weight(double w);
     private:
         Proto_Node *from;
         Proto_Node *to;

@@ -18,3 +18,7 @@ Proto_Node* Edge::get_to() const {
 double Edge::get_weight() const {
     return weight;
 }
+
+void Edge::set_weight(double w) {
+    weight = w;
+}

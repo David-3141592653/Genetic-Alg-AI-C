@@ -5,6 +5,7 @@
 #include "Edge.hpp"
 #include "Node.hpp"
 
+#include <memory>
 #include <vector>
 
 using namespace std;
@@ -12,10 +13,10 @@ using namespace std;
 class Network {
     public:
 	    Network(int num_in, int num_out, int num_mid_lay, int num_mid);
-        vector<Node> get_inputs() const;
-        vector<vector<Node>> get_middle() const;
-        vector<Node> get_middle_col_index(int i) const;
-        vector<Node> get_outputs() const;
+        vector<shared_ptr<Node>> get_inputs() const;
+        vector<vector<shared_ptr<Node>>> get_middle() const;
+        vector<shared_ptr<Node>> get_middle_col_index(int i) const;
+        vector<shared_ptr<Node>> get_outputs() const;
 
         double get_fitness() const;
 
@@ -44,9 +45,9 @@ class Network {
 	    const int num_middle_layers;
         const int num_middle_nodes;
 
-        vector<Node> inputs;
-        vector<vector<Node>> middle;
-        vector<Node> outputs;
+        vector<shared_ptr<Node>> inputs;
+        vector<vector<shared_ptr<Node>>> middle;
+        vector<shared_ptr<Node>> outputs;
 
         double fitness;
 };
