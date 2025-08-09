@@ -59,7 +59,10 @@ template<typename Net>
 Generation<Net> Generation<Net>::TNG() {
     shared_ptr<Net> parents[] = max_two_fitness();
     vector<shared_ptr<Net>> tng_networks(0);
-    for (int i = 0; i < size; i++) tng_networks.push_back(baby(*parents[0], *parents[1]));
+    for (int i = 0; i < size - 2; i++) tng_networks.push_back(baby(*parents[0], *parents[1]));
+
+    // add parents - that way we ENSURE top two of TNG at least as good as top 2 of this one
+    tng_networks.push_back(parents[0]); tng_networks.push_back(parents[1]);
     return Generation(tng_networks, 1 / (1/mutation_probability+1), mutation_amount); // 1/n --> 1/(n+1) mutation prob
 }
 
@@ -84,7 +87,7 @@ array<shared_ptr<Net>, 2> Generation<Net>::max_two_fitness() {
 
 template<typename Net>
 shared_ptr<Net> Generation<Net>::baby(Net mom, Net pop) {
-    Net baby = Net(
+    shared_ptr<Net> baby = shared_ptr<Net>(
             mom.get_num_input_nodes(), 
             mom.get_num_output_nodes(), 
             mom.get_num_middle_layers(), 
@@ -97,15 +100,15 @@ shared_ptr<Net> Generation<Net>::baby(Net mom, Net pop) {
     //
     // each edge gets one of the parent's weights and has a random mutation chance
     
-    for (int i = 0; i < baby.get_num_input_nodes(); i++) {
-        for (int j = 0; j < baby.get_num_middle_nodes(); i++) {
+    for (int i = 0; i < baby->get_num_input_nodes(); i++) {
+        for (int j = 0; j < baby->get_num_middle_nodes(); i++) {
             if (true_with_prob(0.5)) {
-               (*(*baby.get_inputs[i]).get_edges_out()[j])
+               (*(*baby->get_inputs[i]).get_edges_out()[j])
                    .set_weight(
                         (*(*mom.get_inputs[i]).get_edges_out()[j]).get_weight()
                     );
             } else {
-                (*(*baby.get_inputs[i]).get_edges_out()[j])
+                (*(*baby->get_inputs[i]).get_edges_out()[j])
                     .set_weight(
                         (*(*pop.get_inputs[i]).get_edges_out()[j]).get_weight()
                     );
@@ -114,14 +117,14 @@ shared_ptr<Net> Generation<Net>::baby(Net mom, Net pop) {
             // mutation?
             if (true_with_prob(this->mutation_probability)) {
                 if (true_with_prob(0.5)) {
-                    (*(*baby.get_inputs[i]).get_edges_out()[j])
+                    (*(*baby->get_inputs[i]).get_edges_out()[j])
                         .set_weight(
-                            (*(*baby.get_inputs[i]).get_edges_out()[j]).get_weight() + this->mutation_amount
+                            (*(*baby->get_inputs[i]).get_edges_out()[j]).get_weight() + this->mutation_amount
                         );
                 } else {
-                    (*(*baby.get_inputs[i]).get_edges_out()[j])
+                    (*(*baby->get_inputs[i]).get_edges_out()[j])
                         .set_weight(
-                            (*(*baby.get_inputs[i]).get_edges_out()[j]).get_weight() - this->mutation_amount
+                            (*(*baby->get_inputs[i]).get_edges_out()[j]).get_weight() - this->mutation_amount
                         );
                 }
             }
@@ -129,16 +132,16 @@ shared_ptr<Net> Generation<Net>::baby(Net mom, Net pop) {
     }
 
     // now the same for middle layers up until last layer
-    for (int l = 0; l < baby.get_num_middle_layers() - 1; l++) {
-        for (int i = 0; i < baby.get_num_middle_nodes(); i++) {
-            for (int j = 0; j < baby.get_num_middle_nodes(); i++) {
+    for (int l = 0; l < baby->get_num_middle_layers() - 1; l++) {
+        for (int i = 0; i < baby->get_num_middle_nodes(); i++) {
+            for (int j = 0; j < baby->get_num_middle_nodes(); i++) {
                 if (true_with_prob(0.5)) {
-                    (*(*baby.get_middle[l][i]).get_edges_out()[j])
+                    (*(*baby->get_middle[l][i]).get_edges_out()[j])
                         .set_weight(
                             (*(*mom.get_middle[l][i]).get_edges_out()[j]).get_weight()
                         );
                 } else {
-                    (*(*baby.get_middle[l][i]).get_edges_out()[j])
+                    (*(*baby->get_middle[l][i]).get_edges_out()[j])
                         .set_weight(
                             (*(*pop.get_middle[l][i]).get_edges_out()[j]).get_weight()
                         );
@@ -147,14 +150,14 @@ shared_ptr<Net> Generation<Net>::baby(Net mom, Net pop) {
                 // mutation?
                 if (true_with_prob(this->mutation_probability)) {
                     if (true_with_prob(0.5)) {
-                        (*(*baby.get_middle[l][i]).get_edges_out()[j])
+                        (*(*baby->get_middle[l][i]).get_edges_out()[j])
                             .set_weight(
-                                (*(*baby.get_middle[l][i]).get_edges_out()[j]).get_weight() + this->mutation_amount
+                                (*(*baby->get_middle[l][i]).get_edges_out()[j]).get_weight() + this->mutation_amount
                             );
                     } else {
-                        (*(*baby.get_middle[l][i]).get_edges_out()[j])
+                        (*(*baby->get_middle[l][i]).get_edges_out()[j])
                             .set_weight(
-                                (*(*baby.get_middle[l][i]).get_edges_out()[j]).get_weight() - this->mutation_amount
+                                (*(*baby->get_middle[l][i]).get_edges_out()[j]).get_weight() - this->mutation_amount
                             );
                     }
                 }
@@ -163,17 +166,17 @@ shared_ptr<Net> Generation<Net>::baby(Net mom, Net pop) {
     }
 
     // finally for last middle layer
-    int l = baby.get_num_middle_layers - 1;
-    for (int i = 0; i < baby.get_num_middle_nodes(); i++) {
-        for (int j = 0; j < baby.get_num_output_nodes(); i++) {
+    int l = baby->get_num_middle_layers - 1;
+    for (int i = 0; i < baby->get_num_middle_nodes(); i++) {
+        for (int j = 0; j < baby->get_num_output_nodes(); i++) {
             if (true_with_prob(0.5)) {
-                (*(*baby.get_middle[l][i]).get_edges_out()[j])
+                (*(*baby->get_middle[l][i]).get_edges_out()[j])
                     .set_weight(
                         (*(*mom.get_middle[l][i]).get_edges_out()[j]).get_weight() 
                     );
                    
             } else {
-                (*(*baby.get_middle[l][i]).get_edges_out()[j])
+                (*(*baby->get_middle[l][i]).get_edges_out()[j])
                     .set_weight(
                         (*(*pop.get_middle[l][i]).get_edges_out()[j]).get_weight() 
                     );
@@ -185,17 +188,18 @@ shared_ptr<Net> Generation<Net>::baby(Net mom, Net pop) {
                 if (true_with_prob(0.5)) {
                     (*(*baby.get_middle[l][i]).get_edges_out()[j])
                         .set_weight(
-                            (*(*baby.get_middle[l][i]).get_edges_out()[j]).get_weight() + this->mutation_amount
+                            (*(*baby->get_middle[l][i]).get_edges_out()[j]).get_weight() + this->mutation_amount
                         );
                 } else {
-                    (*(*baby.get_middle[l][i]).get_edges_out()[j])
+                    (*(*baby->get_middle[l][i]).get_edges_out()[j])
                         .set_weight(
-                            (*(*baby.get_middle[l][i]).get_edges_out()[j]).get_weight() - this->mutation_amount
+                            (*(*baby->get_middle[l][i]).get_edges_out()[j]).get_weight() - this->mutation_amount
                         );
                 }
             }
         }
     }
+    return baby;
 }
 
 
